@@ -4,12 +4,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.domain.Contrat;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.service.IReservationService;
 
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/reservations")
@@ -45,11 +43,12 @@ public class ReservationController {
 
     // Atelier 2 : Cascade OneToOne — créer une réservation avec son contrat
     @PostMapping("/avec-contrat")
-    public ResponseEntity<Reservation> addReservationWithContrat(
-            @RequestBody Map<String, Object> body) {
-        // Note : pour simplifier, les objets sont passés séparément
-        Reservation r = reservationService.retrieveReservation(0L); // placeholder - à adapter
-        return ResponseEntity.status(HttpStatus.CREATED).body(r);
+    public ResponseEntity<Reservation> addReservationWithContrat(@RequestBody Reservation reservation) {
+        if (reservation.getContrat() == null) {
+            throw new IllegalArgumentException("Un contrat est requis pour cette opération.");
+        }
+        Reservation saved = reservationService.addReservationWithContrat(reservation, reservation.getContrat());
+        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
     @PutMapping

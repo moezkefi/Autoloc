@@ -5,7 +5,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Client;
-import tn.esprit.autoloc.service.IService_Client;
+import tn.esprit.autoloc.service.IClientService;
 
 import java.util.List;
 
@@ -14,7 +14,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ClientController {
 
-    private final IService_Client clientService;
+    private final IClientService clientService;
 
     // GET /api/clients — Récupérer tous les clients
     @GetMapping

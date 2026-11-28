@@ -6,8 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "equipement")
@@ -25,6 +25,6 @@ public class Equipement {
     private String libelle;
 
     // * équipements <-> * véhicules (côté inverse : la table de jointure est gérée par Vehicule)
-    @ManyToMany(mappedBy = "equipements")
-    private List<Vehicule> vehicules = new ArrayList<>();
+    @ManyToMany(mappedBy = "equipements", fetch = FetchType.LAZY)
+    private Set<Vehicule> vehicules = new HashSet<>();
 }

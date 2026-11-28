@@ -4,8 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Contrat;
 import tn.esprit.autoloc.domain.Paiement;
-import tn.esprit.autoloc.repository.ContratRepository;
-import tn.esprit.autoloc.repository.PaiementRepository;
+import tn.esprit.autoloc.repository.IContratRepository;
 
 import java.util.List;
 
@@ -13,8 +12,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ContratService implements IContratService {
 
-    private final ContratRepository contratRepository;
-    private final PaiementRepository paiementRepository;
+    private final IContratRepository contratRepository;
 
     @Override
     public List<Contrat> retrieveAllContrats() {

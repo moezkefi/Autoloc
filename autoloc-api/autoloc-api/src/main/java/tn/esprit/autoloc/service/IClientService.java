@@ -4,7 +4,7 @@ import tn.esprit.autoloc.domain.Client;
 
 import java.util.List;
 
-public interface IService_Client {
+public interface IClientService {
 
     List<Client> retrieveAllClients();
 

@@ -4,8 +4,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.Employe;
-import tn.esprit.autoloc.repository.AgenceRepository;
-import tn.esprit.autoloc.repository.EmployeRepository;
+import tn.esprit.autoloc.repository.IAgenceRepository;
+import tn.esprit.autoloc.repository.IEmployeRepository;
 
 import java.util.List;
 
@@ -13,8 +13,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class AgenceService implements IAgenceService {
 
-    private final AgenceRepository agenceRepository;
-    private final EmployeRepository employeRepository;
+    private final IAgenceRepository agenceRepository;
+    private final IEmployeRepository employeRepository;
 
     @Override
     public List<Agence> retrieveAllAgences() {

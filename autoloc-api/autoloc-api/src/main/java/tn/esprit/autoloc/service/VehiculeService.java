@@ -5,8 +5,8 @@ import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
-import tn.esprit.autoloc.repository.EquipementRepository;
-import tn.esprit.autoloc.repository.VehiculeRepository;
+import tn.esprit.autoloc.repository.IEquipementRepository;
+import tn.esprit.autoloc.repository.IVehiculeRepository;
 
 import java.util.List;
 
@@ -14,8 +14,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class VehiculeService implements IVehiculeService {
 
-    private final VehiculeRepository vehiculeRepository;
-    private final EquipementRepository equipementRepository;
+    private final IVehiculeRepository vehiculeRepository;
+    private final IEquipementRepository equipementRepository;
 
     @Override
     public List<Vehicule> retrieveAllVehicules() {

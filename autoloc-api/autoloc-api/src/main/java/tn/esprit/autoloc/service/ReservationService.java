@@ -2,13 +2,9 @@ package tn.esprit.autoloc.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import tn.esprit.autoloc.domain.Client;
 import tn.esprit.autoloc.domain.Contrat;
 import tn.esprit.autoloc.domain.Reservation;
-import tn.esprit.autoloc.domain.Vehicule;
-import tn.esprit.autoloc.repository.ClientRepository;
-import tn.esprit.autoloc.repository.ReservationRepository;
-import tn.esprit.autoloc.repository.VehiculeRepository;
+import tn.esprit.autoloc.repository.IReservationRepository;
 
 import java.util.List;
 
@@ -16,9 +12,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ReservationService implements IReservationService {
 
-    private final ReservationRepository reservationRepository;
-    private final ClientRepository clientRepository;
-    private final VehiculeRepository vehiculeRepository;
+    private final IReservationRepository reservationRepository;
 
     @Override
     public List<Reservation> retrieveAllReservations() {
