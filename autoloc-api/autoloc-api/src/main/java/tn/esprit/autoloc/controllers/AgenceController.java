@@ -19,27 +19,27 @@ public class AgenceController {
 
     @GetMapping
     public ResponseEntity<List<Agence>> getAllAgences() {
-        return ResponseEntity.ok(agenceService.retrieveAllAgences());
+        return ResponseEntity.ok(agenceService.findAll());
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Agence> getAgenceById(@PathVariable Long id) {
-        return ResponseEntity.ok(agenceService.retrieveAgence(id));
+        return ResponseEntity.ok(agenceService.findById(id));
     }
 
     @PostMapping
     public ResponseEntity<Agence> addAgence(@RequestBody Agence agence) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(agenceService.addAgence(agence));
+        return ResponseEntity.status(HttpStatus.CREATED).body(agenceService.create(agence));
     }
 
-    @PutMapping
-    public ResponseEntity<Agence> updateAgence(@RequestBody Agence agence) {
-        return ResponseEntity.ok(agenceService.updateAgence(agence));
+    @PutMapping("/{id}")
+    public ResponseEntity<Agence> updateAgence(@PathVariable Long id, @RequestBody Agence agence) {
+        return ResponseEntity.ok(agenceService.update(id, agence));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteAgence(@PathVariable Long id) {
-        agenceService.removeAgence(id);
+        agenceService.deleteById(id);
         return ResponseEntity.noContent().build();
     }
 

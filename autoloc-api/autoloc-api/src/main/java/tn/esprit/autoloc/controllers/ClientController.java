@@ -19,37 +19,37 @@ public class ClientController {
     // GET /api/clients — Récupérer tous les clients
     @GetMapping
     public ResponseEntity<List<Client>> getAllClients() {
-        return ResponseEntity.ok(clientService.retrieveAllClients());
+        return ResponseEntity.ok(clientService.findAll());
     }
 
     // GET /api/clients/{id} — Récupérer un client par ID
     @GetMapping("/{id}")
     public ResponseEntity<Client> getClientById(@PathVariable Long id) {
-        return ResponseEntity.ok(clientService.retrieveClient(id));
+        return ResponseEntity.ok(clientService.findById(id));
     }
 
     // POST /api/clients — Ajouter un client
     @PostMapping
     public ResponseEntity<Client> addClient(@RequestBody Client client) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(clientService.addClient(client));
+        return ResponseEntity.status(HttpStatus.CREATED).body(clientService.create(client));
     }
 
     // POST /api/clients/batch — Ajouter plusieurs clients
     @PostMapping("/batch")
     public ResponseEntity<List<Client>> addClients(@RequestBody List<Client> clients) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(clientService.addClients(clients));
+        return ResponseEntity.status(HttpStatus.CREATED).body(clientService.createAll(clients));
     }
 
-    // PUT /api/clients — Modifier un client
-    @PutMapping
-    public ResponseEntity<Client> updateClient(@RequestBody Client client) {
-        return ResponseEntity.ok(clientService.updateClient(client));
+    // PUT /api/clients/{id} — Modifier un client
+    @PutMapping("/{id}")
+    public ResponseEntity<Client> updateClient(@PathVariable Long id, @RequestBody Client client) {
+        return ResponseEntity.ok(clientService.update(id, client));
     }
 
     // DELETE /api/clients/{id} — Supprimer un client
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteClient(@PathVariable Long id) {
-        clientService.removeClient(id);
+        clientService.deleteById(id);
         return ResponseEntity.noContent().build();
     }
 }

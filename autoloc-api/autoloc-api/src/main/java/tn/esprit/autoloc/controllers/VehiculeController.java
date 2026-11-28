@@ -19,12 +19,12 @@ public class VehiculeController {
 
     @GetMapping
     public ResponseEntity<List<Vehicule>> getAllVehicules() {
-        return ResponseEntity.ok(vehiculeService.retrieveAllVehicules());
+        return ResponseEntity.ok(vehiculeService.findAll());
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Vehicule> getVehiculeById(@PathVariable Long id) {
-        return ResponseEntity.ok(vehiculeService.retrieveVehicule(id));
+        return ResponseEntity.ok(vehiculeService.findById(id));
     }
 
     @GetMapping("/statut/{statut}")
@@ -34,17 +34,17 @@ public class VehiculeController {
 
     @PostMapping
     public ResponseEntity<Vehicule> addVehicule(@RequestBody Vehicule vehicule) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(vehiculeService.addVehicule(vehicule));
+        return ResponseEntity.status(HttpStatus.CREATED).body(vehiculeService.create(vehicule));
     }
 
-    @PutMapping
-    public ResponseEntity<Vehicule> updateVehicule(@RequestBody Vehicule vehicule) {
-        return ResponseEntity.ok(vehiculeService.updateVehicule(vehicule));
+    @PutMapping("/{id}")
+    public ResponseEntity<Vehicule> updateVehicule(@PathVariable Long id, @RequestBody Vehicule vehicule) {
+        return ResponseEntity.ok(vehiculeService.update(id, vehicule));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteVehicule(@PathVariable Long id) {
-        vehiculeService.removeVehicule(id);
+        vehiculeService.deleteById(id);
         return ResponseEntity.noContent().build();
     }
 

@@ -18,12 +18,12 @@ public class ReservationController {
 
     @GetMapping
     public ResponseEntity<List<Reservation>> getAllReservations() {
-        return ResponseEntity.ok(reservationService.retrieveAllReservations());
+        return ResponseEntity.ok(reservationService.findAll());
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Reservation> getReservationById(@PathVariable Long id) {
-        return ResponseEntity.ok(reservationService.retrieveReservation(id));
+        return ResponseEntity.ok(reservationService.findById(id));
     }
 
     @GetMapping("/client/{idClient}")
@@ -38,7 +38,7 @@ public class ReservationController {
 
     @PostMapping
     public ResponseEntity<Reservation> addReservation(@RequestBody Reservation reservation) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(reservationService.addReservation(reservation));
+        return ResponseEntity.status(HttpStatus.CREATED).body(reservationService.create(reservation));
     }
 
     // Atelier 2 : Cascade OneToOne — créer une réservation avec son contrat
@@ -51,14 +51,14 @@ public class ReservationController {
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
-    @PutMapping
-    public ResponseEntity<Reservation> updateReservation(@RequestBody Reservation reservation) {
-        return ResponseEntity.ok(reservationService.updateReservation(reservation));
+    @PutMapping("/{id}")
+    public ResponseEntity<Reservation> updateReservation(@PathVariable Long id, @RequestBody Reservation reservation) {
+        return ResponseEntity.ok(reservationService.update(id, reservation));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteReservation(@PathVariable Long id) {
-        reservationService.removeReservation(id);
+        reservationService.deleteById(id);
         return ResponseEntity.noContent().build();
     }
 }

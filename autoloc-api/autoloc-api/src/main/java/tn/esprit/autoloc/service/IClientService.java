@@ -6,15 +6,15 @@ import java.util.List;
 
 public interface IClientService {
 
-    List<Client> retrieveAllClients();
+    Client create(Client client);
 
-    Client addClient(Client c);
+    Client findById(Long id);
 
-    Client updateClient(Client c);
+    List<Client> findAll();
 
-    Client retrieveClient(Long idClient);
+    Client update(Long id, Client client);
 
-    void removeClient(Long idClient);
+    void deleteById(Long id);
 
-    List<Client> addClients(List<Client> clients);
+    List<Client> createAll(List<Client> clients);
 }

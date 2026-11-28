@@ -19,27 +19,27 @@ public class ContratController {
 
     @GetMapping
     public ResponseEntity<List<Contrat>> getAllContrats() {
-        return ResponseEntity.ok(contratService.retrieveAllContrats());
+        return ResponseEntity.ok(contratService.findAll());
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Contrat> getContratById(@PathVariable Long id) {
-        return ResponseEntity.ok(contratService.retrieveContrat(id));
+        return ResponseEntity.ok(contratService.findById(id));
     }
 
     @PostMapping
     public ResponseEntity<Contrat> addContrat(@RequestBody Contrat contrat) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(contratService.addContrat(contrat));
+        return ResponseEntity.status(HttpStatus.CREATED).body(contratService.create(contrat));
     }
 
-    @PutMapping
-    public ResponseEntity<Contrat> updateContrat(@RequestBody Contrat contrat) {
-        return ResponseEntity.ok(contratService.updateContrat(contrat));
+    @PutMapping("/{id}")
+    public ResponseEntity<Contrat> updateContrat(@PathVariable Long id, @RequestBody Contrat contrat) {
+        return ResponseEntity.ok(contratService.update(id, contrat));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteContrat(@PathVariable Long id) {
-        contratService.removeContrat(id);
+        contratService.deleteById(id);
         return ResponseEntity.noContent().build();
     }
 

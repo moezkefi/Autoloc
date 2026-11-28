@@ -6,11 +6,16 @@ import tn.esprit.autoloc.domain.Paiement;
 import java.util.List;
 
 public interface IContratService {
-    List<Contrat> retrieveAllContrats();
-    Contrat addContrat(Contrat c);
-    Contrat updateContrat(Contrat c);
-    Contrat retrieveContrat(Long id);
-    void removeContrat(Long id);
-    // Atelier 2 : ajouter un paiement à un contrat (cascade OneToMany)
-    Paiement addPaiementToContrat(Long idContrat, Paiement p);
+
+    Contrat create(Contrat contrat);
+
+    Contrat findById(Long id);
+
+    List<Contrat> findAll();
+
+    Contrat update(Long id, Contrat contrat);
+
+    void deleteById(Long id);
+
+    Paiement addPaiementToContrat(Long idContrat, Paiement paiement);
 }
