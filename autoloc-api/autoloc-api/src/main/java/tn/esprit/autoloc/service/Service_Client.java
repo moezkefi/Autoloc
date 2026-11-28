@@ -3,7 +3,7 @@ package tn.esprit.autoloc.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Client;
-import tn.esprit.autoloc.repository.client_repo;
+import tn.esprit.autoloc.repository.ClientRepository;
 
 import java.util.List;
 
@@ -11,7 +11,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class Service_Client implements IService_Client {
 
-    private final client_repo clientRepo;
+    private final ClientRepository clientRepo;
 
     @Override
     public List<Client> retrieveAllClients() {

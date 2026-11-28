@@ -41,6 +41,6 @@ public class Client {
     private LocalDate dateInscription;
 
     // 1 client -> * réservations
-    @OneToMany(mappedBy = "client")
+    @OneToMany(mappedBy = "client", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Reservation> reservations = new ArrayList<>();
 }

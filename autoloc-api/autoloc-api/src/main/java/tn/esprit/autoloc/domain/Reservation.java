@@ -38,6 +38,6 @@ public class Reservation {
     @JoinColumn(name = "id_client", nullable = false)
     private Client client;
 
-    @OneToOne(mappedBy = "reservation")
+    @OneToOne(mappedBy = "reservation", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private Contrat contrat;
 }

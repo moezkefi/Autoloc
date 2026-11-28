@@ -57,6 +57,10 @@ public class Vehicule {
     private List<Equipement> equipements = new ArrayList<>();
 
     // 1 véhicule -> * réservations
-    @OneToMany(mappedBy = "vehicule")
+    @OneToMany(mappedBy = "vehicule", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Reservation> reservations = new ArrayList<>();
+
+    // 1 véhicule -> * maintenances
+    @OneToMany(mappedBy = "vehicule", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<Maintenance> maintenances = new ArrayList<>();
 }
