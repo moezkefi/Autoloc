@@ -24,6 +24,9 @@ public class ContratServiceImpl implements IContratService {
             throw new IllegalArgumentException("Un nouveau contrat ne doit pas avoir d'identifiant");
         }
         validateContrat(contrat);
+        if (contrat.getPaiements() != null) {
+            contrat.getPaiements().forEach(p -> p.setContrat(contrat));
+        }
         return contratRepository.save(contrat);
     }
 
